@@ -2,7 +2,7 @@
 
 Patchy88은 PC-8801 게임의 한글화 패치를 안전하게 적용하기 위한 도구 모음입니다. 《몽환전사 바리스》·《몽환전사 바리스 II》용 IPS 패처와 《Mirrors》용 xdelta 패처를 제공하며, 같은 검증 원칙을 바탕으로 만든 FM TOWNS용 변형 **PatchyFM**도 이 저장소에서 관리합니다.
 
-**patchyPCE**는 PC Engine CD 일본판 《몽환전사 바리스》용 Windows x86·x64 한글 패처입니다. 원본 CUE와 분리 BIN 29개를 자동으로 통합한 뒤 xdelta3 3.2.2로 패치합니다. 이 저장소에는 소스와 빌드 안내가 있습니다.
+**[patchyPCE v1.0.0](docs/PATCHYPCE_VALIS.md)**은 PC Engine CD 일본판 《몽환전사 바리스》용 Windows x86·x64 한글 패처입니다. 분할 BIN 29개와 CUE, 통합 BIN 또는 CloneCD IMG를 지원합니다. 이 저장소에는 적용기 소스와 빌드 안내를 제공합니다.
 
 **PatchyDOS**는 MS-DOS판 《Dune II: The Battle for Arrakis》 CD 한글패치 전용 도구입니다. 폴더에서 원본 IMG/BIN을 자동 인식하고 xdelta를 적용하여 검증된 BIN/CUE를 생성합니다. v1.01 최신 수정본은 디코더 무응답 감지, 5분 실행 제한, 작업 중단, WaitDelay 오류 보정 및 실행 시각별 자동 진단 로그 저장을 지원합니다. 2026-10-27 교체된 xdelta는 파일명 애플리케이션 헤더가 없는 VCDIFF 형식(0x01)이며, 출력 BIN이 16,859,136바이트로 변경되었습니다. 로그는 실행파일 옆 `logs/` 폴더에 생성되며 쓰기 불가 시 `%APPDATA%`의 사용자 설정 폴더를 이용합니다.
 
@@ -19,7 +19,7 @@ FM TOWNS 패처는 《Alltynex》용 PatchyFM과 《誘惑 / Yuuwaku》용 **Pat
 게임별 사용법, 지원 범위, 버전, 검증 결과와 해시는 README에서 분리했습니다.
 
 - [PC-8801 몽환전사 바리스용 Patchy88](docs/VALIS1.md)
-- [PC Engine CD 몽환전사 바리스용 patchyPCE 소스 및 빌드](src/patchypce-valis/README.ko.md)
+- [PC Engine CD 몽환전사 바리스용 patchyPCE 사용법과 해시](docs/PATCHYPCE_VALIS.md) · [소스 빌드](src/patchypce-valis/README.ko.md)
 - [몽환전사 바리스 II용 Patchy88](docs/VALIS2.md)
 - [Mirrors용 Patchy88 — Mirrors_Kor1.01](docs/MIRRORS.md)
 - [PatchyFM — Alltynex Kor v1.0](docs/PATCHYFM_ALLTYNEX.md)
@@ -124,7 +124,7 @@ game.d88.2.bak
 ### patchyPCE — PC Engine CD 몽환전사 바리스
 
 - 원본 CUE의 트랙 모드와 `INDEX 00/01`을 검사하고 분리 BIN 29개를 CUE 순서로 통합합니다. 기준 해시와 일치하는 원본 통합 BIN·CloneCD IMG도 입력으로 사용할 수 있습니다.
-- 원본과 한글판 BIN의 크기·MD5·SHA-256을 검증하고, 적용이 끝나면 `Valis-Korean.bin`과 `Valis-Korean.cue`를 생성합니다.
+- 원본 전체와 한글판 BIN의 크기·MD5·SHA-256을 검사합니다. 적용 후 같은 폴더의 `Valis-Kor-v100.cue`를 엽니다. `Valis-Kor-v100.bin`은 CUE와 함께 두세요.
 
 ### Mirrors
 
@@ -209,6 +209,7 @@ Patchy88/
 ## 관련 문서
 
 - [몽환전사 바리스](docs/VALIS1.md)
+- [PC Engine CD 몽환전사 바리스](docs/PATCHYPCE_VALIS.md)
 - [몽환전사 바리스 II](docs/VALIS2.md)
 - [Mirrors용 Patchy88 사용법](docs/MIRRORS.md)
 - [PatchyFM Alltynex 사용법](docs/PATCHYFM_ALLTYNEX.md)
