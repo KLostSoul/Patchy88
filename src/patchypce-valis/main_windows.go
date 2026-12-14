@@ -295,7 +295,7 @@ func finishedPatch() {
 		logLine("[패치 실패] " + err.Error())
 		dialog("패치 실패:\n"+err.Error()+"\n\n원본 파일은 변경되지 않았습니다.", mbOk|mbError)
 	} else {
-		logLine("[완료] Valis-Korean.bin + Valis-Korean.cue")
+		logLine("[완료] " + uiEngine.Manifest.Target["Japanese"]["bin"].Filename + " + " + uiEngine.Manifest.Extras[0].Filename)
 		dialog("한글판과 추가 파일이 같은 폴더에 생성됐습니다.\nBIN의 전체 MD5·SHA-256과 크기를 검증했습니다.", mbOk|mbInfo)
 	}
 	setBusy(false)
@@ -428,9 +428,9 @@ func runGUI() int {
 	uiPatch = createControl(0, "BUTTON", "한글패치 적용", wsChild|wsVisible|wsTabstop|btnDefault, 154, 170, 186, 34, idPatch)
 	uiExit = createControl(0, "BUTTON", "종료", wsChild|wsVisible|wsTabstop, 790, 170, 90, 34, idExit)
 	uiLog = createControl(wsClientEdge, "EDIT", "", wsChild|wsVisible|esReadonly|esMultiline|esAutoScroll|wsVScroll, 22, 220, 860, 405, 0)
-	uiFooter = createControl(0, "STATIC", "선택한 폴더에 Valis-Korean.bin과 Valis-Korean.cue를 생성합니다.\r\nBIN의 전체 MD5·SHA-256 또는 크기 검증 실패 시 결과를 확정하지 않습니다.", wsChild|wsVisible, 22, 630, 870, 58, 0)
+	uiFooter = createControl(0, "STATIC", "선택한 폴더에 "+uiEngine.Manifest.Target["Japanese"]["bin"].Filename+"과 "+uiEngine.Manifest.Extras[0].Filename+"를 생성합니다.\r\nBIN의 전체 MD5·SHA-256 또는 크기 검증 실패 시 결과를 확정하지 않습니다.", wsChild|wsVisible, 22, 630, 870, 58, 0)
 	enable(uiPatch, false)
-	logLine(programName + " — 일본판/영문판 별도 xdelta 경로")
+	logLine(programName + " — 일본어 원본용 한글 패치")
 	logLine("xdelta 패치, 디코더, CUE 무결성 검증 완료")
 	layout()
 	showWindow.Call(uiHWND, 10)

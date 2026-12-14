@@ -130,7 +130,7 @@ func (disc *splitDisc) writeTo(output io.Writer) (fileHashes, error) {
 func (e *Engine) findSplitDisc(folder string, items []os.DirEntry) (*splitDisc, error) {
 	target := e.Manifest.Target["Japanese"]["bin"]
 	expected := e.Manifest.Source["Japanese"]["bin"]
-	cue, err := os.ReadFile(filepath.Join(e.Root, "extras", "Valis-Korean.cue"))
+	cue, err := os.ReadFile(filepath.Join(e.Root, "extras", e.Manifest.Extras[0].Filename))
 	if err != nil {
 		return nil, err
 	}
@@ -144,7 +144,7 @@ func (e *Engine) findSplitDisc(folder string, items []os.DirEntry) (*splitDisc, 
 	var problems []string
 	for _, item := range items {
 		if item.IsDir() || !strings.EqualFold(filepath.Ext(item.Name()), ".cue") ||
-			strings.EqualFold(item.Name(), "Valis-Korean.cue") {
+			strings.EqualFold(item.Name(), e.Manifest.Extras[0].Filename) {
 			continue
 		}
 		disc, err := parseSplitCue(filepath.Join(folder, item.Name()), timeline, target.Size)

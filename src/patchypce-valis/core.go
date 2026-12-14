@@ -17,7 +17,7 @@ import (
 )
 
 const (
-	programName    = "Valis-Korean"
+	programName    = "Valis-Kor-v100"
 	manifestFile   = "Valis-Korean.json"
 	manifestSchema = "patchypce.valis.xdelta"
 )
@@ -188,7 +188,7 @@ func NewEngine(root string) (*Engine, error) {
 		}
 	}
 	for _, x := range m.Extras {
-		if !cleanFilename(x.Filename) || len(x.SHA256) != 64 || x.Size <= 0 {
+		if x.Filename != programName+".cue" || !cleanFilename(x.Filename) || len(x.SHA256) != 64 || x.Size <= 0 {
 			return nil, fmt.Errorf("추가 파일 정보가 잘못됐습니다: %s", x.Filename)
 		}
 		p, err := assetPath(root, "extras", x.Filename)
@@ -462,7 +462,7 @@ func (e *Engine) ScanWithEdition(folder, preferred string) (*ScanResult, error) 
 type stagedFile struct{ Temp, Dest string }
 
 func tempName(folder string) (string, error) {
-	f, err := os.CreateTemp(folder, ".Valis-Korean-*.tmp")
+	f, err := os.CreateTemp(folder, "."+programName+"-*.tmp")
 	if err != nil {
 		return "", err
 	}
