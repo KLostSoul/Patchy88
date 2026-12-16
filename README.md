@@ -1,34 +1,24 @@
 # Patchy88
 
-Patchy88은 PC-8801 게임의 한글화 패치를 안전하게 적용하기 위한 도구 모음입니다. 《몽환전사 바리스》·《몽환전사 바리스 II》용 IPS 패처와 《Mirrors》용 xdelta 패처를 제공하며, 같은 검증 원칙을 바탕으로 만든 FM TOWNS용 변형 **PatchyFM**도 이 저장소에서 관리합니다.
-
-**[patchyPCE v1.0.0](docs/PATCHYPCE_VALIS.md)**은 PC Engine CD 일본판 《몽환전사 바리스》용 Windows x86·x64 한글 패처입니다. 분할 BIN 29개와 CUE, 통합 BIN 또는 CloneCD IMG를 지원합니다. 이 저장소에는 적용기 소스와 빌드 안내를 제공합니다.
-
-**PatchyDOS**는 MS-DOS판 《Dune II: The Battle for Arrakis》 CD 한글패치 전용 도구입니다. 폴더에서 원본 IMG/BIN을 자동 인식하고 xdelta를 적용하여 검증된 BIN/CUE를 생성합니다. v1.01 최신 수정본은 디코더 무응답 감지, 5분 실행 제한, 작업 중단, WaitDelay 오류 보정 및 실행 시각별 자동 진단 로그 저장을 지원합니다. 2026-10-27 교체된 xdelta는 파일명 애플리케이션 헤더가 없는 VCDIFF 형식(0x01)이며, 출력 BIN이 16,859,136바이트로 변경되었습니다. 로그는 실행파일 옆 `logs/` 폴더에 생성되며 쓰기 불가 시 `%APPDATA%`의 사용자 설정 폴더를 이용합니다.
-
-FM TOWNS 패처는 《Alltynex》용 PatchyFM과 《誘惑 / Yuuwaku》용 **PatchyFM_Yuuwaku_v1.02**를 제공합니다. Alltynex는 원본 ZIP에서 한글판 ISO를 생성합니다. Yuuwaku v1.02는 지정 폴더에서 원본 IMG/BIN을 자동 인식하고 스택 메모리 오류 수정 xdelta를 적용해 한글판 BIN/CUE를 생성합니다. 스트리밍 해시 검사, xdelta3 진단 출력 제한, 5분 실행 제한과 결과 해시 검증을 제공합니다.
-
-《Mirrors》 v1.01은 일본판과 영문판의 원본이 서로 다르지만, 두 판본 모두 **동일한 최종 한글판 CCD·IMG·SUB**를 생성합니다. 원본과 결과는 모두 전체 MD5·SHA-256과 크기로 검증합니다.
-
-46OkuMen의 **Pachy98 / romtools**가 사용한 패치 배포 개념에서 출발했지만, PC-88의 D88/ROM과 FM TOWNS의 ZIP→ISO 변환에 맞게 구조를 바꿨습니다. PC-88 IPS 판에서는 NDC나 xdelta3를 사용하지 않고 D88/ROM에 IPS를 직접 적용하면서 IPS가 실제로 건드리는 원본 영역을 검증합니다. Mirrors·PatchyFM·PatchyDOS는 공식 xdelta3 v3.2.0을 사용합니다.
-
-> **중요:** 원본 게임 D88, 원본 KANJI ROM, 원본 게임 ZIP, 패치 완료 전체 게임 이미지/ISO는 저장소와 배포물에 포함하지 않습니다.
+PC-8801, PC Engine CD, FM TOWNS, MS-DOS 게임용 한글 패처의 소스와 사용법을 모아 둔 저장소입니다. 같은 제목이라도 기종에 따라 원본 형식과 패치 방식이 다릅니다.
 
 ## 게임별 문서
 
-게임별 사용법, 지원 범위, 버전, 검증 결과와 해시는 README에서 분리했습니다.
+| 기종 | 게임 및 사용법 | 패처 | 소스 |
+|---|---|---|---|
+| PC-8801 | [몽환전사 바리스](docs/VALIS1.md) | Patchy88 · IPS | [Python](src/valis1-python/) |
+| PC-8801 | [몽환전사 바리스 II](docs/VALIS2.md) | Patchy88 · IPS | [Go](src/valis2-go/) |
+| PC-8801 | [Mirrors](docs/MIRRORS.md) | Patchy88 · Mirrors_Kor1.01 | [빌드 안내](src/mirrors-go/README.ko.md) |
+| PC Engine CD | [몽환전사 바리스](docs/PATCHYPCE_VALIS.md) | **PatchyPCE v1.0.1** | [빌드 안내](src/patchypce-valis/README.ko.md) |
+| FM TOWNS | [Alltynex](docs/PATCHYFM_ALLTYNEX.md) | PatchyFM v1.0 | [빌드 안내](src/patchyfm-alltynex/README.ko.md) |
+| FM TOWNS | [誘惑 / Yuuwaku](docs/PATCHYFM_YUUWAKU.md) | PatchyFM_Yuuwaku_v1.02 | [빌드 안내](src/patchyfm-yuuwaku/README_SOURCE.md) |
+| MS-DOS | [Dune II: The Battle for Arrakis](docs/PATCHYDOS_DUNE2.md) | PatchyDOS_Dune2_v1.01 | [빌드 안내](src/patchydos-dune2/README_SOURCE.md) |
 
-- [PC-8801 몽환전사 바리스용 Patchy88](docs/VALIS1.md)
-- [PC Engine CD 몽환전사 바리스용 patchyPCE 사용법과 해시](docs/PATCHYPCE_VALIS.md) · [소스 빌드](src/patchypce-valis/README.ko.md)
-- [몽환전사 바리스 II용 Patchy88](docs/VALIS2.md)
-- [Mirrors용 Patchy88 — Mirrors_Kor1.01](docs/MIRRORS.md)
-- [PatchyFM — Alltynex Kor v1.0](docs/PATCHYFM_ALLTYNEX.md)
-- [PatchyFM_Yuuwaku_v1.02 — 誘惑 한글패처](docs/PATCHYFM_YUUWAKU.md)
-- [PatchyDOS_Dune2_v1.01 — Dune II 한글패처](docs/PATCHYDOS_DUNE2.md)
-- [Mirrors용 Patchy88 소스 및 빌드](src/mirrors-go/README.ko.md)
-- [PatchyFM Alltynex 소스 및 빌드](src/patchyfm-alltynex/README.ko.md)
-- [PatchyFM Yuuwaku 소스 및 빌드](src/patchyfm-yuuwaku/README_SOURCE.md)
-- [PatchyDOS Dune II 소스 및 빌드](src/patchydos-dune2/README_SOURCE.md)
+## PatchyPCE · 몽환전사 바리스
+
+[v1.0.1](docs/PATCHYPCE_VALIS.md) 내부 스테이지 8·11·13 무한 낙하 버그 수정
+
+일본판 PC Engine CD용 Windows x86·x64 패처입니다. 이 저장소에는 [적용기 소스](src/patchypce-valis/)와 문서만 올립니다. 실행하려면 별도 배포본 `PatchyPCE-Valis-Korean-v101.zip`을 풀고 [패치 적용 절차](docs/PATCHYPCE_VALIS.md#패치-적용)를 따르세요.
 
 ## PC-88 IPS 판의 핵심 원리
 
@@ -121,10 +111,10 @@ game.d88.2.bak
 
 ## xdelta 판의 검증
 
-### patchyPCE — PC Engine CD 몽환전사 바리스
+### PatchyPCE — PC Engine CD 몽환전사 바리스
 
 - 원본 CUE의 트랙 모드와 `INDEX 00/01`을 검사하고 분리 BIN 29개를 CUE 순서로 통합합니다. 기준 해시와 일치하는 원본 통합 BIN·CloneCD IMG도 입력으로 사용할 수 있습니다.
-- 원본 전체와 한글판 BIN의 크기·MD5·SHA-256을 검사합니다. 적용 후 같은 폴더의 `Valis-Kor-v100.cue`를 엽니다. `Valis-Kor-v100.bin`은 CUE와 함께 두세요.
+- 원본 전체와 한글판 BIN의 크기·MD5·SHA-256을 검사합니다. 적용 후 같은 폴더의 `Valis-Kor-v101.cue`를 엽니다. `Valis-Kor-v101.bin`은 CUE와 함께 두세요.
 
 ### Mirrors
 
@@ -176,6 +166,8 @@ CD 이미지가 있는 폴더 선택
 
 기존 원본 게임 이미지는 수정하지 않습니다. 최신 v1.01 수정 배포 ZIP은 `PatchyDOS_Dune2_v1.01_WaitDelayFix_Log_NoHeader.zip`이며, 종료 지연 오류 수정, 자동 .log 저장 및 xdelta 파일명 헤더 제거를 포함합니다. 새 xdelta는 결과 BIN 크기/해시까지 변경됐으므로 이전 출력과 혼용할 수 없습니다. [Dune II v1.01 사용법 및 검증값](docs/PATCHYDOS_DUNE2.md)을 참조하십시오.
 
+수정본은 작업 중단과 WaitDelay 오류 보정을 지원합니다. 2026-10-27 교체한 xdelta는 파일명 애플리케이션 헤더가 없는 VCDIFF 형식(0x01)이며 출력 BIN 크기는 16,859,136바이트입니다. 실행할 때마다 실행 파일 옆 `logs/`에 로그를 저장합니다. 쓰기 권한이 없으면 `%APPDATA%`의 사용자 설정 폴더를 사용합니다.
+
 ## 저장소 구조
 
 ```text
@@ -186,6 +178,7 @@ Patchy88/
 ├─ docs/
 │  ├─ VALIS1.md
 │  ├─ VALIS2.md
+│  ├─ PATCHYPCE_VALIS.md
 │  ├─ MIRRORS.md
 │  ├─ PATCHYFM_ALLTYNEX.md
 │  ├─ PATCHYFM_YUUWAKU.md
@@ -206,15 +199,8 @@ Patchy88/
    └─ patchydos-dune2/
 ```
 
-## 관련 문서
+## 검증과 배포 기록
 
-- [몽환전사 바리스](docs/VALIS1.md)
-- [PC Engine CD 몽환전사 바리스](docs/PATCHYPCE_VALIS.md)
-- [몽환전사 바리스 II](docs/VALIS2.md)
-- [Mirrors용 Patchy88 사용법](docs/MIRRORS.md)
-- [PatchyFM Alltynex 사용법](docs/PATCHYFM_ALLTYNEX.md)
-- [PatchyFM Yuuwaku 사용법](docs/PATCHYFM_YUUWAKU.md)
-- [PatchyDOS Dune II 사용법](docs/PATCHYDOS_DUNE2.md)
 - [Valis IPS 검증 구조](docs/VALIDATION.md)
 - [IPS 파일 식별값](patches/README.md)
 - [배포 산출물 기록](docs/RELEASE_ARTIFACTS.md)
@@ -227,7 +213,7 @@ Patchy88은 Pachy98/romtools의 패치 배포 개념에서 출발한 파생 프�
 - Original repository: https://github.com/46OkuMen/romtools
 - Original license: Apache License 2.0
 
-Valis 판에서는 PC-8801 D88/ROM 직접 IPS 적용과 패치 영역 검증을 사용합니다. Mirrors와 PatchyFM에서는 xdelta3와 원본/결과 전체 해시 검증을 사용합니다.
+PC-8801용 바리스 두 작품은 D88/ROM에 IPS를 직접 적용하고 패치 영역을 검증합니다. Mirrors·PatchyFM·PatchyDOS는 xdelta3 v3.2.0을 사용합니다. PatchyPCE는 xdelta3 v3.2.2를 사용하며 [적용기·디코더·갈무리 글꼴 라이선스](docs/PATCHYPCE_VALIS.md#배포-zip에-포함된-라이선스)를 배포 ZIP에 포함합니다.
 
 PatchyFM Alltynex가 생성하는 ISO의 부팅 환경에는 CaptainYS(Soji Yamakawa)의 **FreeTOWNSOS / TSUGARU OS**가 사용됩니다. FreeTOWNSOS의 원 라이선스는 PatchyFM 배포물과 소스 문서에 함께 포함합니다.
 

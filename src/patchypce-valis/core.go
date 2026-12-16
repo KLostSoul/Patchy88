@@ -17,7 +17,7 @@ import (
 )
 
 const (
-	programName    = "Valis-Kor-v100"
+	programName    = "Valis-Kor-v101"
 	manifestFile   = "Valis-Korean.json"
 	manifestSchema = "patchypce.valis.xdelta"
 )

@@ -1,4 +1,4 @@
-"""Package the verified v1.0.0 delta after testing both Windows decoders."""
+"""Package the verified v1.0.1 delta after testing both Windows decoders."""
 from pathlib import Path
 import hashlib
 import json
@@ -14,7 +14,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "patchyPCE"
 ASSETS = PACKAGE / "assets"
-FINAL = "Valis-Korean-v1.0.0"
+FINAL = "Valis-Korean-v1.0.1"
 TARGET = ROOT / "outputs" / f"{FINAL}.bin"
 sys.path.insert(0, str(ROOT / "tools"))
 import patch as disc
@@ -78,10 +78,10 @@ def package(original, work):
 
     target_hashes = hashes(TARGET)
     if target_hashes["sha256"] != disc.RELEASE_SHA256:
-        raise ValueError("Expected the verified v1.0.0 release BIN")
+        raise ValueError("Expected the verified v1.0.1 release BIN")
     target.update(target_hashes, size=TARGET.stat().st_size)
     patch_path = ASSETS / source["patch"]
-    archive = ROOT / "patchyPCE-Valis-Korean-v100.zip"
+    archive = ROOT / "PatchyPCE-Valis-Korean-v101.zip"
     readme = PACKAGE / "README.md"
     patch = work / patch_path.name
     shutil.copyfile(TARGET.with_suffix(".xdelta"), patch)
