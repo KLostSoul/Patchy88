@@ -9,16 +9,18 @@ PC-8801, PC Engine CD, FM TOWNS, MS-DOS 게임용 한글 패처의 소스와 사
 | PC-8801 | [몽환전사 바리스](docs/VALIS1.md) | Patchy88 · IPS | [Python](src/valis1-python/) |
 | PC-8801 | [몽환전사 바리스 II](docs/VALIS2.md) | Patchy88 · IPS | [Go](src/valis2-go/) |
 | PC-8801 | [Mirrors](docs/MIRRORS.md) | Patchy88 · Mirrors_Kor1.01 | [빌드 안내](src/mirrors-go/README.ko.md) |
-| PC Engine CD | [몽환전사 바리스](docs/PATCHYPCE_VALIS.md) | **PatchyPCE v1.0.1** | [빌드 안내](src/patchypce-valis/README.ko.md) |
+| PC Engine CD | [몽환전사 바리스](docs/PATCHYPCE_VALIS.md) | **PatchyPCE v1.0.2** | [빌드 안내](src/patchypce-valis/README.ko.md) |
 | FM TOWNS | [Alltynex](docs/PATCHYFM_ALLTYNEX.md) | PatchyFM v1.0 | [빌드 안내](src/patchyfm-alltynex/README.ko.md) |
 | FM TOWNS | [誘惑 / Yuuwaku](docs/PATCHYFM_YUUWAKU.md) | PatchyFM_Yuuwaku_v1.02 | [빌드 안내](src/patchyfm-yuuwaku/README_SOURCE.md) |
 | MS-DOS | [Dune II: The Battle for Arrakis](docs/PATCHYDOS_DUNE2.md) | PatchyDOS_Dune2_v1.01 | [빌드 안내](src/patchydos-dune2/README_SOURCE.md) |
 
 ## PatchyPCE · 몽환전사 바리스
 
+[v1.0.2](docs/PATCHYPCE_VALIS.md) 스테이지 시작점으로 돌아오거나 오른쪽으로 이동할 때 화면 가장자리에 나타나던 세로줄 수정
+
 [v1.0.1](docs/PATCHYPCE_VALIS.md) 내부 스테이지 8·11·13 무한 낙하 버그 수정
 
-일본판 PC Engine CD용 Windows x86·x64 패처입니다. 이 저장소에는 [적용기 소스](src/patchypce-valis/)와 문서만 올립니다. 실행하려면 별도 배포본 `PatchyPCE-Valis-Korean-v101.zip`을 풀고 [패치 적용 절차](docs/PATCHYPCE_VALIS.md#패치-적용)를 따르세요.
+일본판 PC Engine CD용 Windows x86·x64 패처입니다. 이 저장소에는 [적용기 소스](src/patchypce-valis/)와 문서만 올립니다. 실행하려면 별도 배포본 `PatchyPCE-Valis-Korean-v102.zip`을 풀고 [패치 적용 절차](docs/PATCHYPCE_VALIS.md#패치-적용)를 따르세요.
 
 ## PC-88 IPS 판의 핵심 원리
 
@@ -114,7 +116,7 @@ game.d88.2.bak
 ### PatchyPCE — PC Engine CD 몽환전사 바리스
 
 - 원본 CUE의 트랙 모드와 `INDEX 00/01`을 검사하고 분리 BIN 29개를 CUE 순서로 통합합니다. 기준 해시와 일치하는 원본 통합 BIN·CloneCD IMG도 입력으로 사용할 수 있습니다.
-- 원본 전체와 한글판 BIN의 크기·MD5·SHA-256을 검사합니다. 적용 후 같은 폴더의 `Valis-Kor-v101.cue`를 엽니다. `Valis-Kor-v101.bin`은 CUE와 함께 두세요.
+- 원본 전체와 한글판 BIN의 크기·MD5·SHA-256을 검사합니다. 적용 후 같은 폴더의 `Valis-Kor-v102.cue`를 엽니다. `Valis-Kor-v102.bin`은 CUE와 함께 두세요.
 
 ### Mirrors
 

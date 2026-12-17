@@ -1,4 +1,4 @@
-"""Package the verified v1.0.1 delta after testing both Windows decoders."""
+"""Package the verified v1.0.2 delta after testing both Windows decoders."""
 from pathlib import Path
 import hashlib
 import json
@@ -9,12 +9,13 @@ import sys
 import subprocess
 import shutil
 from tempfile import TemporaryDirectory
+from uuid import uuid4
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "patchyPCE"
 ASSETS = PACKAGE / "assets"
-FINAL = "Valis-Korean-v1.0.1"
+FINAL = "Valis-Korean-v1.0.2"
 TARGET = ROOT / "outputs" / f"{FINAL}.bin"
 sys.path.insert(0, str(ROOT / "tools"))
 import patch as disc
@@ -78,10 +79,10 @@ def package(original, work):
 
     target_hashes = hashes(TARGET)
     if target_hashes["sha256"] != disc.RELEASE_SHA256:
-        raise ValueError("Expected the verified v1.0.1 release BIN")
+        raise ValueError("Expected the verified v1.0.2 release BIN")
     target.update(target_hashes, size=TARGET.stat().st_size)
     patch_path = ASSETS / source["patch"]
-    archive = ROOT / "PatchyPCE-Valis-Korean-v101.zip"
+    archive = ROOT / "PatchyPCE-Valis-Korean-v102.zip"
     readme = PACKAGE / "README.md"
     patch = work / patch_path.name
     shutil.copyfile(TARGET.with_suffix(".xdelta"), patch)
@@ -114,9 +115,16 @@ def package(original, work):
     with ZipFile(zip_path) as bundle:
         if bundle.testzip() is not None:
             raise ValueError("Distribution archive failed CRC validation")
+    # Publish with the destination directory's ACL, not the private staging ACL.
+    replacements[archive] = zip_path
     for destination, staged in replacements.items():
-        os.replace(staged, destination)
-    os.replace(zip_path, archive)
+        pending = destination.with_name(f".publish-{uuid4().hex}")
+        try:
+            with staged.open("rb") as src, pending.open("xb") as dst:
+                shutil.copyfileobj(src, dst, disc.CHUNK_SIZE)
+            os.replace(pending, destination)
+        finally:
+            pending.unlink(missing_ok=True)
     print(json.dumps(manifest, indent=2))
 
 
